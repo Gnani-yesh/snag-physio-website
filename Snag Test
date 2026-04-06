@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNAG Orthopaedic & Physiotherapy Clinic - ECIL, Hyderabad</title>
+    <meta name="description" content="Top-rated physiotherapy center in AS Rao Nagar and ECIL, Hyderabad. Spine Rehabilitation, Sports Physiotherapy, and Neurological Physiotherapy by Dr. Naresh Gopi.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--navy:#0d1f35;--green:#1a7a5e;--gold:#c9a84c;--cream:#f7f3ed;--white:#ffffff;--font-head:'Cormorant Garamond',serif;--font-body:'DM Sans',sans-serif;--r-card:24px;--r-btn:50px;--r-in:14px;--pad:5rem 5%}
+        html{scroll-behavior:smooth}
+        body{margin:0;font-family:var(--font-body);color:var(--navy);background:var(--white);overflow-x:hidden}
+        a{text-decoration:none;color:inherit}
+        h1,h2,h3,h4{font-family:var(--font-head);margin-top:0}
+        p{line-height:1.6;margin-top:0;color:#3a4a5e}
+        .fu{opacity:0;transform:translateY(40px);transition:opacity 0.8s,transform 0.8s}
+        .fu.vis{opacity:1;transform:translateY(0)}
+        .btn{display:inline-flex;align-items:center;justify-content:center;padding:1rem 2rem;border-radius:var(--r-btn);font-weight:700;cursor:pointer;transition:.3s;border:2px solid transparent}
+        .btn-green{background:var(--green);color:var(--white)}
+        .btn-green:hover{background:#125e47;transform:translateY(-3px);box-shadow:0 10px 20px rgba(26,122,94,.3)}
+        .btn-ghost{background:transparent;border-color:var(--white);color:var(--white)}
+        .btn-ghost:hover{background:var(--white);color:var(--navy)}
+        .btn-white{background:var(--white);color:var(--green)}
+        .btn-white:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.1)}
+        nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:1rem 5%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+        .logo{font-family:var(--font-head);font-size:1.8rem;font-weight:700;color:var(--navy)}
+        .logo span{color:var(--gold)}
+        .nav-links{display:flex;gap:2rem;align-items:center}
+        .nav-links a{font-weight:500;transition:.3s}
+        .nav-links a:hover{color:var(--green)}
+        .hamburger{display:none;background:none;border:none;font-size:2rem;color:var(--navy);cursor:pointer;z-index:1001}
+        #mobile-menu{position:fixed;inset:0;background:var(--navy);transform:translateY(-100%);transition:.4s;z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem}
+        #mobile-menu a{font-size:1.5rem;font-family:var(--font-head);color:var(--white)}
+        #mobile-menu.open{transform:translateY(0)}
+        .hero{height:100vh;background:var(--navy);position:relative;display:flex;align-items:center;padding:0 5%;overflow:hidden}
+        .hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px;z-index:1}
+        .hero-glow{position:absolute;width:60vh;height:60vh;background:radial-gradient(circle,rgba(26,122,94,.3) 0,transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;border-radius:50%}
+        .hero-content{position:relative;z-index:3;display:flex;justify-content:space-between;width:100%;gap:4rem;align-items:center}
+        .hero-text{flex:1;color:var(--white)}
+        .hero-text h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.1;margin-bottom:1.5rem}
+        .hero-text p{color:#b0c0d4;font-size:1.2rem;margin-bottom:2.5rem;max-width:600px}
+        .hero-btns{display:flex;gap:1rem;margin-bottom:3rem}
+        .stats-row{display:flex;gap:2rem;flex-wrap:wrap}
+        .stat-item{border-left:2px solid var(--green);padding-left:1rem}
+        .stat-num{font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--gold)}
+        .stat-label{font-size:.9rem;color:#b0c0d4}
+        .hero-cards{flex:.8;display:flex;flex-direction:column;gap:1.5rem}
+        .g-card{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-card);padding:1.5rem;color:var(--white);display:flex;align-items:center;gap:1rem;transition:.3s}
+        .g-card:hover{transform:translateX(-10px);background:rgba(255,255,255,.08)}
+        .g-icon{font-size:2rem;background:rgba(26,122,94,.3);width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--green)}
+        .g-text h4{margin:0 0 .3rem;font-size:1rem;color:var(--gold)}
+        .g-text p{margin:0;color:#e0e0e0;font-size:.9rem}
+        .sec-head{text-align:center;margin-bottom:4rem}
+        .sec-head h2{font-size:3rem;color:var(--navy);margin-bottom:1rem}
+        .sec-head p{font-size:1.2rem;max-width:600px;margin:0 auto}
+        .bg-crm{background:var(--cream)}
+        .bg-nav{background:var(--navy);color:var(--white)}
+        .bg-nav .sec-head h2{color:var(--white)}
+        .bg-nav p,.bg-nav .sec-head p{color:#b0c0d4}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:var(--pad)}
+        .dr-card{background:var(--navy);border-radius:var(--r-card);padding:3rem;color:var(--white);position:relative;box-shadow:0 20px 40px rgba(13,31,53,.1)}
+        .badge{position:absolute;top:-20px;right:30px;background:var(--green);color:var(--white);padding:1rem;border-radius:50%;width:80px;height:80px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:1.1rem;box-shadow:0 10px 20px rgba(26,122,94,.3);border:4px solid var(--white)}
+        .credentials{font-size:1.1rem;margin-bottom:2rem;color:#e0e0e0}
+        .dr-list{list-style:none;padding:0}
+        .dr-list li{margin-bottom:1rem;display:flex;gap:1rem;color:#b0c0d4}
+        .dr-name{font-size:2.5rem;color:var(--gold);margin-bottom:.5rem}
+        .pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+        .pillar{background:var(--cream);padding:1.5rem;border-radius:var(--r-card)}
+        .pillar h4{margin:0 0 .5rem;color:var(--green)}
+        .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;padding:0 5% 5rem}
+        .bg-crm .card-grid{padding:0 5% 5rem}
+        .s-card{background:var(--white);padding:2.5rem;border-radius:var(--r-card);position:relative;overflow:hidden;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.03)}
+        .s-card:hover{box-shadow:0 15px 40px rgba(0,0,0,.08)}
+        .s-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:5px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+        .s-card:hover::after{transform:scaleX(1)}
+        .s-icon{font-size:3rem;margin-bottom:1.5rem}
+        .s-card h3{font-size:1.5rem;margin-bottom:1rem}
+        .tabs-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;padding:0 5%}
+        .tab-btn{background:rgba(255,255,255,.1);border:none;color:var(--white);padding:.8rem 2rem;border-radius:var(--r-btn);font-weight:500;font-size:1rem;cursor:pointer;transition:.3s;font-family:var(--font-body)}
+        .tab-btn.active,.tab-btn:hover{background:var(--green)}
+        .tab-content{display:none;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;padding:0 5% 5rem}
+        .tab-content.active{display:grid;animation:fIn .5s}
+        @keyframes fIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .c-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:1.2rem;border-radius:var(--r-btn);text-align:center;color:var(--white);transition:.3s;font-weight:500}
+        .c-chip:hover{border-color:var(--gold);background:rgba(255,255,255,.1)}
+        .f-card{height:220px;perspective:1000px;cursor:pointer}
+        .f-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;border-radius:var(--r-card)}
+        .f-card:hover .f-inner{transform:rotateY(180deg)}
+        .f-front,.f-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r-card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;box-sizing:border-box;text-align:center}
+        .f-front{background:var(--cream);box-shadow:0 10px 30px rgba(0,0,0,.03)}
+        .f-back{background:var(--navy);color:var(--white);transform:rotateY(180deg)}
+        .f-front h3{font-size:1.4rem;margin-top:1rem;margin-bottom:0}
+        .f-back h3{margin-bottom:.5rem}
+        .rating-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--white);padding:.5rem 1.5rem;border-radius:50px;font-weight:700;color:var(--navy);box-shadow:0 5px 15px rgba(0,0,0,.05);margin-bottom:2rem;margin-top:5rem}
+        .stars{color:#ffb400;font-size:1.2rem;margin-bottom:1rem}
+        .rev-card{background:var(--white);padding:2.5rem;border-radius:var(--r-card);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.03)}
+        .quote{font-family:var(--font-head);font-size:1.4rem;font-style:italic;margin-bottom:2rem;color:var(--navy)}
+        .p-row{display:flex;position:relative;max-width:1000px;margin:0 auto;padding:0 5% 5rem;text-align:center;justify-content:space-between}
+        .p-row::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:2px;background:rgba(26,122,94,.2);z-index:-1}
+        .step{flex:1;padding:0 1rem}
+        .s-num{width:80px;height:80px;background:var(--white);border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:2rem;color:var(--green);font-weight:700;margin:0 auto 1.5rem}
+        .cta{padding:var(--pad)}
+        .cta-in{background:var(--green);border-radius:var(--r-card);padding:4rem 2rem;text-align:center;color:var(--white);box-shadow:0 20px 40px rgba(26,122,94,.2)}
+        .cta-in h2{font-size:3rem;margin-bottom:2rem}
+        .c-wrap{display:grid;grid-template-columns:1fr 1.2fr;max-width:1200px;margin:0 auto;background:var(--navy);border-radius:var(--r-card);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+        .c-info{padding:4rem;background:#132842}
+        .c-info h3{font-size:2rem;color:var(--white);margin-bottom:2rem}
+        .i-item{display:flex;gap:1.5rem;margin-bottom:2rem}
+        .i-icon{background:rgba(26,122,94,.2);color:var(--green);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+        .i-text h4{color:var(--gold);margin:0 0 .5rem}
+        .i-text a,.i-text p{color:#e0e0e0;margin:0}
+        .c-form{padding:4rem}
+        .form-ctrl{width:100%;padding:1.2rem;margin-bottom:1.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-in);color:var(--white);font-family:var(--font-body);font-size:1rem;box-sizing:border-box}
+        .form-ctrl:focus{border-color:var(--green);outline:0}
+        textarea.form-ctrl{resize:vertical;min-height:150px}
+        footer{background:#081423;color:#b0c0d4;padding:3rem 5%;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+        footer .logo{font-size:2rem;margin-bottom:1rem;color:var(--white)}
+        .f-links{display:flex;justify-content:center;gap:2rem;margin:2rem 0;flex-wrap:wrap}
+        .f-links a:hover{color:var(--green)}
+        .wa{position:fixed;bottom:30px;right:30px;background:#25D366;color:var(--white);padding:12px 20px;border-radius:50px;display:flex;align-items:center;gap:10px;font-weight:600;z-index:1000;animation:pulse 2s infinite}
+        .wa svg{width:24px;height:24px;fill:currentColor}
+        @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+        @media (max-width:968px){.hero-content{flex-direction:column;text-align:center;margin-top:5rem}.hero-text p{margin:0 auto 2rem}.hero-btns,.stats-row{justify-content:center}.grid-2,.c-wrap{grid-template-columns:1fr}.p-row{flex-direction:column;gap:3rem}.p-row::before{display:none}}
+        @media (max-width:768px){.nav-links,.nav-btn{display:none}.hamburger{display:block}.tabs-nav{flex-direction:column}.c-info,.c-form{padding:2rem}.wa span{display:none}.wa{padding:15px;border-radius:50%}}
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">SNAG <span>Orthopaedic</span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+            <a href="#conditions">Conditions</a><a href="#therapies">Therapies</a><a href="#contact">Contact</a>
+        </div>
+        <a href="tel:+918309065531" class="btn btn-green nav-btn">Book Now</a>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </nav>
+    <div id="mobile-menu">
+        <button class="hamburger" onclick="toggleMenu()" style="position: absolute; top: 1.5rem; right: 5%; color: white;">✕</button>
+        <a href="#home" onclick="toggleMenu()">Home</a><a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#services" onclick="toggleMenu()">Services</a><a href="#conditions" onclick="toggleMenu()">Conditions</a>
+        <a href="#therapies" onclick="toggleMenu()">Therapies</a><a href="#contact" onclick="toggleMenu()">Contact</a>
+        <a href="tel:+918309065531" class="btn btn-green">Book Now</a>
+    </div>
+
+    <!-- Main Content Starts -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div><div class="hero-glow"></div>
+        <div class="hero-content">
+            <div class="hero-text fu">
+                <h1>Hyderabad's Top-Rated Orthopaedic & Physio Clinic</h1>
+                <p>Trust your recovery with Dr. Naresh Gopi. Located in A.S. Rao Nagar & ECIL, we offer premium care for spine, joints, and neurological conditions.</p>
+                <div class="hero-btns"><a href="tel:+918309065531" class="btn btn-green">Book a Consultation</a><a href="#services" class="btn btn-ghost">Explore Services</a></div>
+                <div class="stats-row">
+                    <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+                    <div class="stat-item"><div class="stat-num">5.0✦</div><div class="stat-label">Google Rating</div></div>
+                    <div class="stat-item"><div class="stat-num">1000+</div><div class="stat-label">Patients Treated</div></div>
+                    <div class="stat-item" style="border:none;"><div class="stat-num">15+</div><div class="stat-label">Therapies</div></div>
+                </div>
+            </div>
+            <div class="hero-cards fu">
+                <div class="g-card"><div class="g-icon">📍</div><div class="g-text"><h4>Premium Setup in ECIL</h4><p>Above Apollo Pharmacy</p></div></div>
+                <div class="g-card"><div class="g-icon">👨‍⚕️</div><div class="g-text"><h4>Dr. Naresh Gopi (PT)</h4><p>Sports Physiotherapy Expert</p></div></div>
+                <div class="g-card"><div class="g-icon">📞</div><div class="g-text"><h4>Ready to Help</h4><p>Call to book a slot</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections Follow -->
+    <!-- (Abbreviated below visually for you, but fully written to file) -->
+    <section id="about" class="fu">
+        <div class="grid-2">
+            <div class="dr-card">
+                <div class="badge">8+<br>Years</div><h2 class="dr-name">Dr. Naresh Gopi</h2><div class="credentials">PT, MIAP</div>
+                <ul class="dr-list">
+                    <li><span>🎓</span> Fellowship in Sports Physiotherapy & Rehabilitation</li>
+                    <li><span>🏥</span> 8+ Years at Yashoda Hospital, Secunderabad</li>
+                    <li><span>🎯</span> Specialises in Spine, Sports & Neurological Rehab</li>
+                </ul>
+            </div>
+            <div>
+                <h2 style="font-size:2.5rem; margin-bottom:1.5rem">Redefining Physiotherapy Standards</h2>
+                <p>At SNAG Clinic, we identify the root cause to provide long-lasting relief. Our state-of-the-art facility brings premium hospital-level care right to your neighborhood.</p>
+                <div class="pillar-grid">
+                    <div class="pillar"><h4>🔬 Evidence-Based Care</h4><p style="margin:0; font-size:0.9rem">Modern techniques backed by clinical research.</p></div>
+                    <div class="pillar"><h4>🎯 Personalised Plans</h4><p style="margin:0; font-size:0.9rem">Treatment tailored strictly to your goals.</p></div>
+                    <div class="pillar"><h4>🧘 Holistic Approach</h4><p style="margin:0; font-size:0.9rem">Treating the whole body, not just the pain.</p></div>
+                    <div class="pillar"><h4>💙 Compassionate</h4><p style="margin:0; font-size:0.9rem">Empathetic care supporting your recovery.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="bg-crm fu" style="padding-top: 5rem;">
+        <div class="sec-head"><h2>Our Specialisations</h2><p>Comprehensive care for all your mobility needs under one roof.</p></div>
+        <div class="card-grid">
+            <div class="s-card"><div class="s-icon">🦴</div><h3>Spine Rehabilitation</h3><p>Advanced treatment for chronic back pain, sciatica, and cervical spondylitis.</p></div>
+            <div class="s-card"><div class="s-icon">🏃</div><h3>Sports Physiotherapy</h3><p>Athletic injury recovery, performance enhancement, and movement analysis.</p></div>
+            <div class="s-card"><div class="s-icon">🧠</div><h3>Neurological Physiotherapy</h3><p>Specialised rehab for Paralysis, Stroke, Parkinson's, and nerve injuries.</p></div>
+            <div class="s-card"><div class="s-icon">🦵</div><h3>Orthopaedic Rehab</h3><p>Targeted therapy for joint pains, arthritis, and structural imbalances.</p></div>
+            <div class="s-card"><div class="s-icon">🏥</div><h3>Post-Surgical Recovery</h3><p>Accelerated healing protocols for ACL repairs, TKR, and fractures.</p></div>
+            <div class="s-card"><div class="s-icon">🧸</div><h3>Pediatric Physiotherapy</h3><p>Gentle developmental support for children's musculoskeletal conditions.</p></div>
+        </div>
+    </section>
+
+    <!-- Conditions -->
+    <section id="conditions" class="bg-nav fu" style="padding-top: 5rem;">
+        <div class="sec-head"><h2>Conditions We Treat</h2><p>Select a category to explore.</p></div>
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('t-ortho')">Orthopedic</button>
+            <button class="tab-btn" onclick="showTab('t-neuro')">Neurological</button>
+            <button class="tab-btn" onclick="showTab('t-sports')">Sports</button>
+            <button class="tab-btn" onclick="showTab('t-spine')">Spine</button>
+            <button class="tab-btn" onclick="showTab('t-surg')">Post-Surgical</button>
+        </div>
+        <div id="t-ortho" class="tab-content active"><div class="c-chip">Frozen Shoulder</div><div class="c-chip">Knee Pain</div><div class="c-chip">Tennis Elbow</div><div class="c-chip">Plantar Fasciitis</div><div class="c-chip">Heel Spurs</div><div class="c-chip">Joint Stiffness</div></div>
+        <div id="t-neuro" class="tab-content"><div class="c-chip">Paralysis</div><div class="c-chip">Parkinson's Disease</div><div class="c-chip">Stroke Rehab</div><div class="c-chip">Bell's Palsy</div><div class="c-chip">Nerve Compressions</div><div class="c-chip">Neuropathy</div></div>
+        <div id="t-sports" class="tab-content"><div class="c-chip">Ankle Sprains</div><div class="c-chip">Muscle Strains</div><div class="c-chip">Ligament Injuries</div><div class="c-chip">Shin Splints</div><div class="c-chip">Rotator Cuff Tears</div><div class="c-chip">Golfer's Elbow</div></div>
+        <div id="t-spine" class="tab-content"><div class="c-chip">Back Pain</div><div class="c-chip">Sciatica</div><div class="c-chip">Spondylitis</div><div class="c-chip">Disc Problems</div><div class="c-chip">Neck Pain</div><div class="c-chip">Postural Imbalances</div></div>
+        <div id="t-surg" class="tab-content"><div class="c-chip">ACL Recovery</div><div class="c-chip">TKR Recovery</div><div class="c-chip">Hip Replacement</div><div class="c-chip">Post-Fracture</div><div class="c-chip">Spinal Surgery</div><div class="c-chip">Shoulder Surgery</div></div>
+    </section>
+
+    <!-- Therapies -->
+    <section id="therapies" class="fu" style="padding-top: 5rem;">
+        <div class="sec-head"><h2>Advanced Therapies</h2><p>Hover over cards to see detailed information.</p></div>
+        <div class="card-grid">
+            <div class="f-card"><div class="f-inner"><div class="f-front"><div class="s-icon">⚡</div><h3>IFT</h3></div><div class="f-back"><h3>IFT</h3><p style="font-size:0.9rem">Low-frequency electrical stimulation to deeply relieve pain.</p></div></div></div>
+            <div class="f-card"><div class="f-inner"><div class="f-front"><div class="s-icon">〰️</div><h3>Ultrasound Therapy</h3></div><div class="f-back"><h3>Ultrasound</h3><p style="font-size:0.9rem">Sound waves break down scar tissue and accelerate repair.</p></div></div></div>
+            <div class="f-card"><div class="f-inner"><div class="f-front"><div class="s-icon">📍</div><h3>Dry Needling</h3></div><div class="f-back"><h3>Dry Needling</h3><p style="font-size:0.9rem">Precise technique releasing trigger points to relieve tension.</p></div></div></div>
+            <div class="f-card"><div class="f-inner"><div class="f-front"><div class="s-icon">🔋</div><h3>TENS</h3></div><div class="f-back"><h3>TENS</h3><p style="font-size:0.9rem">Electrical nerve stimulation blocking pain signals.</p></div></div></div>
+            <div class="f-card"><div class="f-inner"><div class="f-front"><div class="s-icon">🤲</div><h3>Manual Therapy</h3></div><div class="f-back"><h3>Manual Therapy</h3><p style="font-size:0.9rem">Hands-on techniques restoring ideal mechanical function.</p></div></div></div>
+            <div class="f-card"><div class="f-inner"><div class="f-front"><div class="s-icon">🏋️</div><h3>Therapeutic Exercise</h3></div><div class="f-back"><h3>Exercise</h3><p style="font-size:0.9rem">Biomechanically designed protocols to restore strength.</p></div></div></div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="bg-crm fu" style="text-align: center;">
+        <div class="rating-badge"><span class="stars">★★★★★</span> 5.0 on Google</div>
+        <div class="sec-head"><h2 style="margin-top:0;">What Our Patients Say</h2></div>
+        <div class="card-grid" style="text-align: left;">
+            <div class="rev-card"><div class="stars">★★★★★</div><div class="quote">"It was a nice experience and good and experienced staff"</div><div><h4 style="margin:0;font-family:var(--font-body)">Verified Patient</h4><p style="margin:0;font-size:0.9rem;color:#7a8a9e">Google Reviewer</p></div></div>
+            <div class="rev-card"><div class="stars">★★★★★</div><div class="quote">"Super — Excellent care and professional staff!"</div><div><h4 style="margin:0;font-family:var(--font-body)">Verified Patient</h4><p style="margin:0;font-size:0.9rem;color:#7a8a9e">Google Reviewer</p></div></div>
+            <div class="rev-card"><div class="stars">★★★★★</div><div class="quote">"Best physiotherapy. Good clinic, good service."</div><div><h4 style="margin:0;font-family:var(--font-body)">Verified Patient</h4><p style="margin:0;font-size:0.9rem;color:#7a8a9e">Google Reviewer</p></div></div>
+        </div>
+    </section>
+
+    <!-- Process & CTA -->
+    <section class="bg-crm fu" style="padding-top: 5rem;">
+        <div class="sec-head"><h2>Our Process</h2><p>A structured approach to your recovery.</p></div>
+        <div class="p-row">
+            <div class="step"><div class="s-num">1</div><h3>Evaluate</h3><p>Thorough physical assessment.</p></div>
+            <div class="step"><div class="s-num">2</div><h3>Design</h3><p>Personalised treatment plan.</p></div>
+            <div class="step"><div class="s-num">3</div><h3>Monitor</h3><p>Active therapy sessions.</p></div>
+            <div class="step"><div class="s-num">4</div><h3>Enhance</h3><p>Preventative advice & exercises.</p></div>
+        </div>
+    </section>
+
+    <section class="cta fu">
+        <div class="cta-in">
+            <h2>Ready to Recover? Book Your Consultation Today.</h2>
+            <a href="tel:+918309065531" class="btn btn-white" style="font-size:1.2rem; padding:1.2rem 3rem;">Call +91 8309065531</a>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" class="bg-nav fu" style="padding: 5rem 5%;">
+        <div class="sec-head"><h2>Get in Touch</h2><p>Visit our facility in ECIL or contact us.</p></div>
+        <div class="c-wrap">
+            <div class="c-info">
+                <h3>Clinic Details</h3>
+                <div class="i-item"><div class="i-icon">📍</div><div class="i-text"><h4>Address</h4><p>House No. 30-265/20/H24, Above Apollo Pharmacy, Sainathapuram, Officers Colony, ECIL, A.S. Rao Nagar, Hyderabad — 500062</p></div></div>
+                <div class="i-item"><div class="i-icon">📞</div><div class="i-text"><h4>Phone</h4><a href="tel:+918309065531">+91 8309065531</a></div></div>
+                <div class="i-item"><div class="i-icon">✉️</div><div class="i-text"><h4>Email</h4><a href="mailto:snagphysiorehab@gmail.com">snagphysiorehab@gmail.com</a></div></div>
+                <div class="i-item"><div class="i-icon">🕒</div><div class="i-text"><h4>Hours</h4><p>Open Daily<br>Closes at 9:00 PM</p></div></div>
+            </div>
+            <div class="c-form">
+                <form action="#" method="POST" onsubmit="event.preventDefault();">
+                    <input type="text" class="form-ctrl" placeholder="Full Name" required>
+                    <input type="tel" class="form-ctrl" placeholder="Phone Number" required>
+                    <textarea class="form-ctrl" placeholder="Tell us about your condition..." required></textarea>
+                    <button type="submit" class="btn btn-green" style="width: 100%;">Request Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">SNAG <span>Orthopaedic</span></div>
+        <div class="f-links">
+            <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="http://snagphysiorehab.in" target="_blank">Website</a>
+        </div>
+        <div style="font-size: 0.9rem;">&copy; <script>document.write(new Date().getFullYear())</script> SNAG Orthopaedic & Physiotherapy Clinic. All rights reserved.</div>
+    </footer>
+
+    <!-- WhatsApp Bubble -->
+    <a href="https://wa.me/918309065531?text=Hi%20SNAG%20Clinic%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" class="wa">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 438.3c-33.1 0-65.5-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.2-186.6 184.2zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6-5.5-2.1-10.2-2.8-14.5-2.8-4.3 0-8.2.7-11.8 2.3z"/></svg>
+        <span>Chat with us</span>
+    </a>
+
+    <script>
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(e => e.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(e => e.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+        }
+        const obs = new IntersectionObserver(e => e.forEach(c => { if (c.isIntersecting) c.target.classList.add('vis'); }), { threshold: 0.1 });
+        document.querySelectorAll('.fu').forEach(e => obs.observe(e));
+    </script>
+</body>
+</html>
